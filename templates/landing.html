@@ -19,7 +19,7 @@
     </p>
     <div class="lp-actions">
         <a href="{{ url_for('register') }}" class="lp-btn">Create free account</a>
-        <a href="#how-it-works" class="lp-btn">See how it works</a>
+        <a href="#how-it-works" class="lp-btn" id="video-open" aria-haspopup="dialog">See how it works</a>
     </div>
 
     <div class="lp-preview">
@@ -57,6 +57,21 @@
     <span id="how-it-works"></span>
 </section>
 
+<!-- Replace the data-src URL with your own YouTube embed URL -->
+<dialog class="lp-modal" id="video-modal" aria-label="How Spendly works">
+    <div class="lp-modal-box">
+        <button type="button" class="lp-modal-close" id="video-close" aria-label="Close video">&times;</button>
+        <div class="lp-modal-frame">
+            <iframe id="video-frame"
+                    data-src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ"
+                    title="How Spendly works"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</dialog>
+
 <section class="features">
     <div class="features-inner">
         <div class="feature-card">
@@ -85,4 +100,35 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var openButton = document.getElementById('video-open');
+        var modal = document.getElementById('video-modal');
+        var closeButton = document.getElementById('video-close');
+        var frame = document.getElementById('video-frame');
+
+        openButton.addEventListener('click', function (event) {
+            event.preventDefault();
+            frame.src = frame.dataset.src;
+            modal.showModal();
+        });
+
+        closeButton.addEventListener('click', function () {
+            modal.close();
+        });
+
+        // A click on the dimmed area outside the box targets the dialog itself
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) modal.close();
+        });
+
+        // Runs however the modal is closed, including the Escape key
+        modal.addEventListener('close', function () {
+            frame.removeAttribute('src');
+        });
+    })();
+</script>
 {% endblock %}
